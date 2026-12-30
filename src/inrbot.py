@@ -435,7 +435,8 @@ class Aliases:
                 or "sandbox" in title
                 or base_title == "information"
             ):
-                aliases.add(base_title)
+                continue
+            aliases.add(base_title)
         self._aliases = aliases
 
     @property

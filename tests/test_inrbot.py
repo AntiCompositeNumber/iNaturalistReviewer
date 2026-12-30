@@ -410,6 +410,26 @@ def test_ina_author():
     assert cpage.ina_author == "dannaguevara"
 
 
+def test_license_aliases():
+    def template(title):
+        page = mock.Mock()
+        page.title.return_value = title
+        return page
+
+    license_page = template("Cc-by-4.0")
+    license_page.backlinks.return_value = [template("Cc by 4.0")]
+    license_page.embeddedin.return_value = [
+        template("Tasnim"),
+        template("Information"),
+        template("Example/sandbox"),
+        template("Other/testcases"),
+    ]
+    aliases = inrbot.Aliases("Cc-by-4.0")
+    with mock.patch("pywikibot.Page", return_value=license_page):
+        aliases.get_aliases()
+    assert aliases.aliases == {"cc-by-4.0", "cc by 4.0", "tasnim"}
+
+
 def test_com_license_found():
     site = pywikibot.Site("commons", "commons")
     page = pywikibot.FilePage(site, "File:Commons-logo-en.svg")
